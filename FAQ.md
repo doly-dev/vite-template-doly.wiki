@@ -5,10 +5,256 @@
 > 参考：[vite-plugin-mock-dev-server](https://github.com/pengzhanbo/vite-plugin-mock-dev-server)、[server.proxy](https://cn.vitejs.dev/config/server-options.html#server-proxy)
 
 ## 兼容低版本浏览器
-- 使用 keep-alive
-- 环境变量和模式
-- 删除测试相关依赖和配置
-- 关闭页面切换动画
-- 非组件模块中如何跳转页面
-- 使用 PWA
-- 使用 Tailwind CSS
+
+> 参考：[@vitejs/plugin-legacy](https://github.com/vitejs/vite/tree/main/packages/plugin-legacy)
+
+**下面是兼容 `ie11` 示例：**
+
+安装依赖
+
+```shell
+pnpm add @vitejs/plugin-legacy terser -D
+```
+
+`vite.config.ts` 配置
+
+```diff
++ import legacy from '@vitejs/plugin-legacy';
+
+export default defineConfig({
+  plugins: [
+    // ...,
++    legacy({
++      targets: ['ie >= 11'],
++      additionalLegacyPolyfills: ['regenerator-runtime/runtime'],
++    }),
+  ],
+
+  // ...,
+  build: {
+    // ...,
++    minify: 'terser',
++    terserOptions: {
++      compress: {
++        warnings: false,
++        drop_console: true,
++        drop_debugger: true,
++        pure_funcs: ['console.log']
++      }
++    }
+  },
+-  esbuild: {
+-    drop: isProd ? ['console', 'debugger'] : []
+-  }
+});
+```
+
+## 使用 keep-alive
+
+> 参考：[集成 keep-alive](https://doly-dev.github.io/cra-template-doly-site/latest/index.html#/docs/example-keep-alive)
+
+## 环境变量和模式
+
+> 参考：[环境变量和模式](https://cn.vitejs.dev/guide/env-and-mode.html)
+
+常见的使用场景是 本地开发（mock）、本地联调（proxy）。
+
+一般在不同环境设置不同的请求 `url` 。
+
+<mark>本地开发</mark>时，需要使用 mock 接口数据，将请求 `url` 设置为空，请求本地服务。
+
+```yaml
+# .env.development
+VITE_APP_API=''
+```
+
+<mark>本地联调</mark>时，需要通过 proxy 代理请求真实接口，避免跨域等问题。
+
+```yaml
+# .env
+VITE_APP_API='https://api.example.com'
+```
+
+除此之外，还可以用 `.env.*.local` 本地变量存放用户信息等，便于本地开发调试。
+
+## 删除测试相关依赖和配置
+
+
+1. 删除 `vitest.steup.ts` `src/pages/home/__snapshots__` `src/pages/home/Home.test.tsx` 文件
+
+2. `vite.config.ts` 删除配置
+
+```diff
+- /// <reference types="vitest" />
+
+-  // https://cn.vitest.dev/guide/
+-  test: {
+-    environment: 'jsdom',
+-    setupFiles: ['./vitest.setup.ts']
+-  }
+```
+
+3. `package.json` 删除依赖和脚本
+
+```diff
+"scripts": {
+-  "test": "vitest"
+},
+
+"devDependencies": {
+-  "@testing-library/jest-dom": "^6.4.5",
+-  "@testing-library/react": "^15.0.7",
+-  "@testing-library/user-event": "^14.5.2",
+-  "jsdom": "^24.1.0",
+-  "vitest": "^1.6.0",
+}
+```
+
+## 关闭页面切换动画
+
+`src/router.tsx`
+
+```diff
+const router = createHashRouter(
+  createRoutesFromElements(
+    <Route
+      path="*"
+      element={(
+        <AnimatedRoutes
+          routes={routes}
++         animated={false}
+        />
+      )}
+    />
+  )
+);
+```
+
+## 非组件模块中如何跳转页面
+
+> 参考：[React Router](https://reactrouter.com/)
+
+正常页面中的跳转
+
+```typescript
+import { useNavigate } from 'react-router-dom'
+
+function Component(){
+  const navigate = useNavigate();
+  return (
+    <div>
+      <a onClick={()=>{navigate('/path')}}></a>
+    </div>
+  )
+}
+```
+
+非组件模块
+
+如 `utils/utils.ts`
+
+```typescript
+import router from '@/router';
+
+function toLoginPage() {
+  router.navigate('/login');
+}
+```
+
+## 使用 PWA
+
+> 参考：[vite-plugin-pwa](https://vite-pwa-org.netlify.app/)
+
+安装依赖
+
+```shell
+pnpm add vite-plugin-pwa -D
+```
+
+`vite.config.ts` 配置
+
+```diff
++ import { VitePWA } from 'vite-plugin-pwa';
+
+
+export default defineConfig({
+  plugins: [
+    // ...,
++  VitePWA({
++    registerType: 'autoUpdate',
++    devOptions: {
++      enabled: true
++    },
++    workbox: {
++      globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,jpeg,gif}']
++    },
++    manifest: {
++      name: 'vite-template-doly',
++      description: 'a vite template',
++      short_name: 'VTD',
++      display: 'standalone',
++      background_color: '#ffffff',
++      theme_color: '#ffffff',
++      icons: [
++        {
++          src: '/logo.png',
++          sizes: '144x144',
++          type: 'image/png'
++        }
++      ]
++    }
++  })
+  ],
+  // ...
+})
+```
+
+本地开发可以在浏览器开发者工具 `应用-Service workers` 查看。
+
+_注意： 如果要取消已注册的 Service Worker ，请查阅 [Unregister Service Worker](https://vite-pwa-org.netlify.app/guide/unregister-service-worker.html#unregister-service-worker)。如果只是本地开发或预览取消注册 Service Worker ，可以在`浏览器开发工具-应用-Service Worker` 点击 “取消注册” 即可。_
+
+## 使用 Tailwind CSS
+
+> 参考：[Install Tailwind CSS with Vite](https://tailwindcss.com/docs/guides/vite)、[Using with Preprocessors](https://tailwindcss.com/docs/using-with-preprocessors)
+
+如果使用 Tailwind CSS 的话，不建议再使用 `less` ，可以先卸载 `pnpm rm less` ，然后将 `*.less` 文件名改为 `*.css` 。
+
+> 卸载 `less` 后，如果还要使用嵌套规则和 `import` ，需要安装对应的 `postcss` 插件。
+
+安装 Tailwind CSS
+
+```shell
+pnpm add tailwindcss -D
+
+npx tailwindcss init -p
+```
+
+`postcss.config.js` 配置
+
+```diff
+export default {
+  plugins: {
+    // ...
++   tailwindcss: {}
+  }
+};
+```
+
+`tailwind.config.js` 配置
+
+```diff
+/** @type {import('tailwindcss').Config} */
+export default {
++ content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  //...
+}
+```
+
+`src/index.css` 添加 Tailwind 指令
+
+```diff
++ @tailwind base;
++ @tailwind components;
++ @tailwind utilities;
+// ...
+```
