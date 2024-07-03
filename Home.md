@@ -200,7 +200,7 @@ export default defineConfig({
 +      icons: [
 +        {
 +          src: '/logo.png',
-+          sizes: '144x144',
++          sizes: '100x100', // touch图标，建议提供192x192、512x512
 +          type: 'image/png'
 +        }
 +      ]
