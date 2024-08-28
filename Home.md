@@ -163,6 +163,18 @@ function toLoginPage() {
 }
 ```
 
+### 路由如何配置重定向
+
+例如首页重定向到列表页， `src/router.tsx`
+
+```typescript
+{
+  index: true,
+  element: <Navigate to="/repos/list" />,
+  title: '首页'
+}
+```
+
 ### 使用 PWA
 
 > 参考：[vite-plugin-pwa](https://vite-pwa-org.netlify.app/)
