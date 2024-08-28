@@ -170,7 +170,7 @@ function toLoginPage() {
 ```typescript
 {
   index: true,
-  element: <Navigate to="/repos/list" />,
+  element: <Navigate to="/repos/list" replace />,
   title: '首页'
 }
 ```
