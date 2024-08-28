@@ -175,6 +175,14 @@ function toLoginPage() {
 }
 ```
 
+### 开发时修改 src/router.tsx 文件，控制台出现警告信息
+
+```shell
+[vite] hmr invalidate /src/main.tsx Could not Fast Refresh ("true" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react-swc#consistent-components-exports
+```
+
+这是因为 `src/router.tsx` 导出的不是一个组件，且只在修改该文件时产生该警告信息。暂时没有发现什么影响，可以先无视它。
+
 ### 使用 PWA
 
 > 参考：[vite-plugin-pwa](https://vite-pwa-org.netlify.app/)
