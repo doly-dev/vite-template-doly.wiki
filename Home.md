@@ -51,6 +51,16 @@ export default defineConfig({
 });
 ```
 
+### 本地运行构建结果
+
+将 `vite.config.ts` 的 `base` 改为 `'/'`，然后执行以下命令：
+
+```shell
+pnpm build        # 构建
+pnpm add serve -g # 如果没有 `serve` 需先安装
+serve dist        # 本地启用服务访问 dist
+```
+
 ### 使用 keep-alive
 
 > 参考：[集成 keep-alive](https://doly-dev.github.io/cra-template-doly-site/latest/index.html#/docs/example-keep-alive)
