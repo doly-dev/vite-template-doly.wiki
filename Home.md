@@ -51,57 +51,6 @@ export default defineConfig({
 });
 ```
 
-### 本地运行构建结果
-
-将 `vite.config.ts` 的 `base` 改为 `'/'`，然后执行以下命令：
-
-```shell
-pnpm build        # 构建
-npx vite preview  # 本地启用服务访问 dist
-```
-
-### 本地构建包含mock数据，用于演示
-
-> [plugin-config#build](https://vite-plugin-mock-dev-server.netlify.app/guide/plugin-config#build)、[构建独立部署的mock服务](https://vite-plugin-mock-dev-server.netlify.app/guide/mock-service)
-
-`.env.production` 设置 API 地址
-
-```diff
-+ VITE_APP_API='http://localhost:8080'
-```
-
-`vite.config.ts` 配置构建 mock 服务
-
-```diff
-- plugins: [react(), useMock && mockPlugin()],
-+ plugins: [react(), useMock && mockPlugin({ build: true })],
-```
-
-运行构建
-
-```shell
-pnpm build
-```
-
-进入 `dist/mockServer` 目录安装依赖，启用服务
-
-```shell
-cd dist/mockServer
-pnpm install
-pnpm start
-```
-
-然后再打开另一个终端，回到项目根目录，运行预览
-
-```
-cd ../..
-npx vite preview
-```
-
-浏览器访问 <http://localhost:4173/> 即可。
-
-
-
 ### 使用 keep-alive
 
 > 参考：[集成 keep-alive](https://doly-dev.github.io/cra-template-doly-site/latest/index.html#/docs/example-keep-alive)
@@ -331,3 +280,52 @@ export default {
 + @tailwind utilities;
 // ...
 ```
+
+### 本地运行构建结果
+
+将 `vite.config.ts` 的 `base` 改为 `'/'`，然后执行以下命令：
+
+```shell
+pnpm build        # 构建
+npx vite preview  # 本地启用服务访问 dist
+```
+
+### 本地构建包含mock数据，用于演示
+
+> [plugin-config#build](https://vite-plugin-mock-dev-server.netlify.app/guide/plugin-config#build)、[构建独立部署的mock服务](https://vite-plugin-mock-dev-server.netlify.app/guide/mock-service)
+
+`.env.production` 设置 API 地址
+
+```diff
++ VITE_APP_API='http://localhost:8080'
+```
+
+`vite.config.ts` 配置构建 mock 服务
+
+```diff
+- plugins: [react(), useMock && mockPlugin()],
++ plugins: [react(), useMock && mockPlugin({ build: true })],
+```
+
+运行构建
+
+```shell
+pnpm build
+```
+
+进入 `dist/mockServer` 目录安装依赖，启用服务
+
+```shell
+cd dist/mockServer
+pnpm install
+pnpm start
+```
+
+然后再打开另一个终端，回到项目根目录，运行预览
+
+```
+cd ../..
+npx vite preview
+```
+
+浏览器访问 <http://localhost:4173/> 即可。
