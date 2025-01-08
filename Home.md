@@ -294,7 +294,7 @@ npx vite preview  # 本地启用服务访问 dist
 
 > [plugin-config#build](https://vite-plugin-mock-dev-server.netlify.app/guide/plugin-config#build)、[构建独立部署的mock服务](https://vite-plugin-mock-dev-server.netlify.app/guide/mock-service)
 
-`.env.production` 设置 API 地址
+`.env.production.local` 设置 API 地址
 
 ```diff
 + VITE_APP_API='http://localhost:8080'
