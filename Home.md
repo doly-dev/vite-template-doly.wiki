@@ -303,8 +303,8 @@ npx vite preview  # 本地启用服务访问 dist
 `vite.config.ts` 配置构建 mock 服务
 
 ```diff
-- plugins: [react(), useMock && mockPlugin()],
-+ plugins: [react(), useMock && mockPlugin({ build: true })],
+- plugins: [react(), useMock && mockDevServerPlugin()],
++ plugins: [react(), useMock && mockDevServerPlugin({ build: true })],
 ```
 
 运行构建
