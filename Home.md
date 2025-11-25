@@ -323,9 +323,22 @@ pnpm start
 
 然后再打开另一个终端，回到项目根目录，运行预览
 
-```
+```shell
 cd ../..
 npx vite preview
 ```
 
 浏览器访问 <http://localhost:4173/> 即可。
+
+### 分析构建产物
+
+```shell
+pnpm analyze
+```
+
+运行上面命令，会自动设置`sourcemap=true`进行构建，构建完成后自动打开产物分析页面。
+
+> 默认使用的是 [source-map-explorer](https://www.npmjs.com/package/source-map-explorer)，你可以自行使用其他工具，例如 [rollup-plugin-visualizer](https://www.npmjs.com/package/rollup-plugin-visualizer)
+
+
+
