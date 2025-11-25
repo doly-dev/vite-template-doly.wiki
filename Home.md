@@ -340,5 +340,33 @@ pnpm analyze
 
 > 默认使用的是 [source-map-explorer](https://www.npmjs.com/package/source-map-explorer)，你可以自行使用其他工具，例如 [rollup-plugin-visualizer](https://www.npmjs.com/package/rollup-plugin-visualizer)
 
+### 构建分包配置
 
+> 参考：[rollup output.manualChunks](https://cn.rollupjs.org/configuration-options/#output-manualchunks)
+
+`vite.config.ts`
+
+```diff
+build: {
+  outDir: BUILD_PATH,
+  sourcemap: !!GENERATE_SOURCEMAP,
++  rollupOptions: {
++    output: {
++      // experimentalMinChunkSize: 20 * 1024,
++      manualChunks(id) {
++        if (
++          id.includes('/node_modules/react/') ||
++          id.includes('/node_modules/react-dom/') ||
++          id.includes('/node_modules/scheduler/')
++        ) {
++          return 'react';
++        }
++        if (id.includes('/node_modules/')) {
++          return 'vendor';
++        }
++      }
++    }
++  }
+},
+```
 
