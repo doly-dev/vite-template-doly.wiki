@@ -370,3 +370,9 @@ build: {
 },
 ```
 
+### 设置 React Compiler
+
+> 参考： <https://github.com/oxc-project/oxc/issues/10048#issuecomment-3684002312>、[react-compiler](https://zh-hans.react.dev/learn/react-compiler)
+
+
+
