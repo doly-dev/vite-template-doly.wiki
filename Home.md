@@ -372,11 +372,10 @@ build: {
 
 ### 设置 React Compiler
 
-> 参考： 
-> 
-> - <https://github.com/oxc-project/oxc/issues/10048#issuecomment-3688257819>
-> - [react-compiler 安装](https://zh-hans.react.dev/learn/react-compiler/installation#vite)
-> - [`react` 需升级到 `v19`](https://github.com/vitejs/vite-plugin-react/issues/322)
+> 参考：[react-compiler 安装](https://zh-hans.react.dev/learn/react-compiler/installation#vite)
+
+如果 React 版本不是 `19` ，需要指定 [target](https://zh-hans.react.dev/reference/react-compiler/target)，并安装依赖 `pnpm add react-compiler-runtime@latest -D`
+
 
 
 
