@@ -91,6 +91,7 @@ VITE_APP_API='https://api.example.com'
 
 -  // https://cn.vitest.dev/guide/
 -  test: {
+-    globals: true,
 -    environment: 'jsdom',
 -    setupFiles: ['./vitest.setup.ts']
 -  }
@@ -100,15 +101,15 @@ VITE_APP_API='https://api.example.com'
 
 ```diff
 "scripts": {
--  "test": "vitest"
+-  "test": "export NODE_OPTIONS=--experimental-require-module && vitest"
 },
 
 "devDependencies": {
--  "@testing-library/jest-dom": "^6.4.5",
--  "@testing-library/react": "^15.0.7",
--  "@testing-library/user-event": "^14.5.2",
--  "jsdom": "^24.1.0",
--  "vitest": "^1.6.0",
+-  "@testing-library/jest-dom": "^6.9.1",
+-  "@testing-library/react": "^16.3.2",
+-  "@testing-library/user-event": "^14.6.1",
+-  "jsdom": "^27.4.0",
+-  "vitest": "^4.0.18",
 }
 ```
 
