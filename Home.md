@@ -344,6 +344,38 @@ pnpm analyze
 
 如果 React 版本不是 `19` ，需要指定 [target](https://zh-hans.react.dev/reference/react-compiler/target)，并安装依赖 `pnpm add react-compiler-runtime@latest -D`
 
+### 自定义打包目录结构
 
+`vite.config.ts` 配置
 
+```diff
+build: {
+  rolldownOptions: {
+    output: {
+      // ...
++     // 入口 JS 文件输出配置
++     entryFileNames: 'js/[name].[hash].js',
++
++     // 分包/懒加载 JS 文件输出配置
++     chunkFileNames: 'js/[name].[hash].js',
++
++     // 非 JS 资源输出配置
++     assetFileNames(chunkInfo) {
++       const imgExts = ['png', 'jpg', 'jpeg', 'gif', 'svg', 'webp'];
++       const fileName = chunkInfo.names[0];
++
++       if (fileName.endsWith('.css')) {
++         return 'css/[name].[hash].[ext]';
++       }
++
++       if (imgExts.some((ext) => fileName.endsWith(ext))) {
++         return 'images/[name].[hash].[ext]';
++       }
++
++       return 'assets/[name].[hash].[ext]';
++     }
+    }
+  }
+}
+```
 
