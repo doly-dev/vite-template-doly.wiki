@@ -45,9 +45,6 @@ export default defineConfig({
 +      }
 +    }
   },
--  esbuild: {
--    drop: isProd ? ['console', 'debugger'] : []
--  }
 });
 ```
 
